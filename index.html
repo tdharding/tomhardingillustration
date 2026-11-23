@@ -14,6 +14,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tom Harding Illustration</title>
+  <meta name="description" content="UK Illustrator: Book Illustration, Storyboard Artist, Game Art &amp; More. Portfolio &amp; Contact Details.">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preload" href="fonts/NomKabarFont2.woff2" as="font" type="font/woff2" crossorigin>
   <style>
@@ -29,8 +30,8 @@
 
     html, body { overflow: hidden; }   /* no scrolling anywhere; everything fits the viewport */
     :root { --waterline: 150px; }   /* set from the header in JS */
-    :root { --wave-tile: var(--wave-repeat); --grid-tile: var(--grid-repeat); --sky-grid-tile: var(--skyline-grid-repeat); --wave-raise: var(--wave-height); --sky-raise: var(--skyline-height); --cloud-raise: var(--cloud-height); --boat-raise: var(--boat-offset); }
-    @media (max-width: 900px) { :root { --wave-tile: var(--wave-repeat-phone); --grid-tile: var(--grid-repeat-phone); --sky-grid-tile: var(--skyline-grid-repeat-phone); --wave-raise: var(--wave-height-phone); --sky-raise: var(--skyline-height-phone); --cloud-raise: var(--cloud-height-phone); --boat-raise: var(--boat-offset-phone); } }
+    :root { --wave-tile: var(--wave-repeat); --wave-pace: var(--wave-speed);--grid-tile: var(--grid-repeat); --sky-grid-tile: var(--skyline-grid-repeat); --wave-raise: var(--wave-height); --sky-raise: var(--skyline-height); --cloud-raise: var(--cloud-height); --boat-raise: var(--boat-offset); }
+    @media (max-width: 900px) { :root { --wave-tile: var(--wave-repeat-phone); --wave-pace: var(--wave-speed-phone);--grid-tile: var(--grid-repeat-phone); --sky-grid-tile: var(--skyline-grid-repeat-phone); --wave-raise: var(--wave-height-phone); --sky-raise: var(--skyline-height-phone); --cloud-raise: var(--cloud-height-phone); --boat-raise: var(--boat-offset-phone); } }
 
     /* ---- Website Tuner values: the tuner reads and writes this block ---- */
     :root {
@@ -79,6 +80,7 @@
       --fish-right2-height: 110px;
       --wave-line: 4.2px;            /* wavy line along the waves */
       --wave-repeat: 341px;          /* width of one wave before it repeats (320 = as drawn) */
+      --wave-speed: 14.2;            /* waterline speed, px a second (0 = still) */
       --grid-repeat: 104px;          /* size of one water grid square before it repeats (148 = as drawn) */
       --wave-height: -94px;            /* waterline up (+) or down (-): wave line, water edge, boat */
       --grid-line: 4.4px;            /* water grid backdrop */
@@ -150,7 +152,7 @@
       --mail-open-y-phone: 47px;      /* under 480px */
       --phone-open-x-phone: 0px;     /* under 480px */
       --phone-open-y-phone: 47px;     /* under 480px */
-      --boat-size-phone: 54px;       /* under 900px */
+      --boat-size-phone: 60px;       /* under 900px */
       --boat-offset-phone: 15px;      /* under 900px */
       --fish-size-phone: 26px;       /* under 1320px */
       /* Fish swimming areas under 1320px: across = gap from the area's own screen
@@ -169,6 +171,7 @@
       --fish-right2-height-phone: 90px;
       --wave-line-phone: 3px;      /* under 900px */
       --wave-repeat-phone: 109px;    /* under 900px */
+      --wave-speed-phone: 12.7;      /* under 900px */
       --grid-repeat-phone: 120px;    /* under 900px */
       --skyline-grid-repeat-phone: 30px; /* under 900px */
       --wave-height-phone: -130px;      /* under 900px */
@@ -183,7 +186,7 @@
       --skyline-pattern-phone: mirrored-opposite; /* under 900px */
       --cloud-scale-phone: 0.12;      /* under 900px */
       --cloud-height-phone: -25px;    /* under 900px */
-      --cloud-pan-phone: 0;           /* under 900px */
+      --cloud-pan-phone: -3.5;           /* under 900px */
       --cloud-nodes-phone: 0% 37px 0, 12% 9px 0, 24% -14px 0.07, 37% -26px 0.02, 49% -22px -0.12, 64% -8px 0, 75% 2px 0.07, 86% 6px 0, 100% 0px 0; /* under 900px */
       --skyline-lights-spacing-phone: 3.5px;   /* under 900px */
       --skyline-lights-amount-phone: 0.45;   /* under 900px */
@@ -287,6 +290,15 @@
       --box-storyboarding-pdf: on;
       --box-showreel-images: "";
       --box-drawings-images: "Scan_20260805.jpg, Scan_20260806.jpg";
+      /* Descriptions: the line under the site in search results (Save to Code also
+         copies it into the <meta name="description"> tag), and each box image's
+         description for search engines and screen readers, "file: description | ..." */
+      --site-description: "UK Illustrator: Book Illustration, Storyboard Artist, Game Art & More. Portfolio & Contact Details.";
+      --box-illustration-descriptions: "IllustrationFolioImage_1.jpg: Book cover for Semi + Podge at the Siena Palio by Jenny Hussein, illustrated by Tom Harding: two friends driving a blue three-wheeled van through the Tuscan hills | IllustrationFolioImage_2.jpg: Book cover for Whose Cat Is That? by Anne Palmer, illustrated by Tom Harding: a girl shaking paws with a ginger cat | IllustrationFolioImage_3.jpg: Book cover for Oscar and the Little Harbour by Anthony Goode, illustrated by Tom Harding: smiling boats inside a harbour wall beside a lighthouse | IllustrationFolioImage_4.jpg: Book cover and chapter one page of Trouble by the Sea by Anne Palmer, illustrated by Tom Harding: a dog running along the beach with a string of sausages | IllustrationFolioImage_5.jpg: Children's book illustration of a smiling lighthouse shining over the waves at night | IllustrationFolioImage_6.jpg: Children's book illustration of a ginger cat asleep in a patch of moonlight | IllustrationFolioImage_7.jpg: Children's book pages: a ginger cat settling on a chair, a girl dreaming in bed, and the girl hugging her cat | IllustrationFolioImage_8.jpg: Book illustration of a cheering crowd watching the Palio horse race in Siena's Piazza del Campo | IllustrationFolioImage_9.jpg: Illustrated map of Italy for The Italian Adventures of Semi + Podge, with Palio flags, a route to Siena and racing horses | IllustrationFolioImage_11.jpg: Fantasy battle illustration of armoured heroes fighting a dark army, beside a poster for The Defeat of Sire Denathrius | IllustrationFolioImage_12.jpg: Fantasy illustration of two armoured heroes facing a glowing figure above a temple | IllustrationFolioImage_13.jpg: Full-colour fantasy comic page titled Zovaal's End | IllustrationFolioImage_14.jpg: Digital sculpture of a couple embracing, made as a wedding cake topper | IllustrationFolioImage_15.jpg: The sculpted couple figurine on a tiered wedding cake | IllustrationFolioImage_16.jpg: Illustrated food van for Laila's Creole Soul Food, Taste of Seychelles, painted with a tropical beach and a giant tortoise | IllustrationFolioImage_17.jpg: Painted giant tortoise illustration for the Laila's Creole Soul Food van | IllustrationFolioImage_18.jpg: The illustrated Laila's Creole Soul Food van serving customers at a street market | IllustrationFolioImage_20.jpg: Surreal digital painting of a stone face rising from water between two giant hands | IllustrationFolioImage_21.jpg: Three World of Stories illustrations: figures gathered around a tree stump, a robed figure holding a book, and a full moon over a stump | IllustrationFolioImage_22.jpg: Night illustration of an elephant carrying a lit-up city on its back, walking across the Earth | IllustrationFolioImage_23.jpg: Illustration of an orange robot-like tower standing above the curve of the Earth | IllustrationFolioImage_24.jpg: Neon illustration of a helmeted figure crouching with a spear in green marshland under a moon | IllustrationFolioImage_25.jpg: Painting of an old man whispering to an elephant | IllustrationFolioImage_26.jpg: Painting of a figure praying in a glowing pool, watched by silhouetted figures on a wall above | IllustrationFolioImage_27.jpg: Painting of a robot with a glowing chest standing at night beside a beam of purple light";
+      --box-experimental-descriptions: "";
+      --box-storyboarding-descriptions: "";
+      --box-showreel-descriptions: "";
+      --box-drawings-descriptions: "Scan_20260805.jpg: Pen and ink drawing of a hooded figure with folded hands, framed by a halo, beside a crucifix | Scan_20260806.jpg: Pen and ink drawing of a man by a candlelit window, resting his hand on two skulls";
     }
 
     /* Night: each colour above takes its night value */
@@ -375,7 +387,9 @@
       display: block;
       width: calc(100% + var(--tile));
       height: 100%;
-      animation: waveFlow 8.6s linear infinite;
+      /* one tile per --wave-time (= repeat / Waterline speed, set by setWaveRepeat()) */
+      animation: waveFlow var(--wave-time, 8.6s) linear infinite;
+      animation-play-state: var(--wave-play, running);
     }
     .wave-line .drawn-line { stroke-width: var(--wave-line); stroke: var(--wave-line-colour); }
 
@@ -684,8 +698,9 @@
       mask-repeat: repeat-x, no-repeat;
       -webkit-mask-position: 0 var(--edge-top), 0 var(--edge-solid);
       mask-position: 0 var(--edge-top), 0 var(--edge-solid);
-      /* Scroll the wavy edge one tile in sync with the wave line (same --wave-tile / 8.6s) */
-      animation: waterFlow 8.6s linear infinite;
+      /* Scroll the wavy edge one tile in sync with the wave line (same --wave-tile / --wave-time) */
+      animation: waterFlow var(--wave-time, 8.6s) linear infinite;
+      animation-play-state: var(--wave-play, running);
     }
 
     @keyframes waterFlow {
@@ -1308,6 +1323,21 @@
     function boxImages(id) {
       return imagesText(id).split(',').map(n => n.trim()).filter(Boolean).map(n => id + '/' + encodeURI(n));
     }
+    // Image descriptions (alt text): --box-<id>-descriptions = "file: description | ..."
+    // (set in the Website Tuner's Descriptions dropdown)
+    function descriptionsText(id) {
+      return getComputedStyle(document.documentElement).getPropertyValue('--box-' + id + '-descriptions').trim().replace(/^["']|["']$/g, '');
+    }
+    function imageAlt(src) {
+      const path = decodeURI(src), cut = path.indexOf('/');
+      const name = path.slice(cut + 1);
+      for (const entry of descriptionsText(path.slice(0, cut)).split('|')) {
+        const at = entry.indexOf(':');
+        if (at > 0 && entry.slice(0, at).trim() === name && entry.slice(at + 1).trim())
+          return entry.slice(at + 1).trim().replace(/"/g, '&quot;').replace(/</g, '&lt;');
+      }
+      return 'Artwork by Tom Harding';
+    }
 
     const stage = document.getElementById('stage');
     const viewerBody = document.querySelector('.viewer-body');
@@ -1325,7 +1355,7 @@
       const s = SECTIONS[id];
       if (!s) return;
       const images = boxImages(id);
-      shownImages = imagesText(id) + '|' + pdfShown(id);
+      shownImages = imagesText(id) + '|' + pdfShown(id) + '|' + descriptionsText(id);
       if (s.type === 'gallery' || images.length || !pdfShown(id)) {
         // Optional video, then optional PDF, then the images, all in one scroll
         // (a PDF or video box with images becomes a scroll like this too)
@@ -1335,7 +1365,7 @@
           '<div class="gallery">' +
           (video ? '<div class="video-wrap"><iframe src="' + video + '" title="' + s.title + '" allowfullscreen></iframe></div>' : '') +
           (pdf ? '<iframe class="pdf-frame" src="' + getPdfSrc(pdf) + '" title="' + s.title + '"></iframe>' : '') +
-          images.map(function (src) { return '<img src="' + src + '" alt="" draggable="false">'; }).join('') +
+          images.map(function (src) { return '<img src="' + src + '" alt="' + imageAlt(src) + '" draggable="false">'; }).join('') +
           '</div>';
       } else if (s.type === 'pdf') {
         viewerBody.innerHTML =
@@ -1373,9 +1403,26 @@
       setTimeout(() => { if (!stage.classList.contains('is-open')) viewerBody.innerHTML = ''; }, 450);
     }
 
+    // Click log: each box opened adds a row (time, section, desktop/phone) to
+    // the Google Sheet behind this web app URL. Empty = nothing is sent.
+    // Never sent from localhost (the Website Tuner and local test server).
+    const CLICK_LOG_URL = '';
+    function logClick(id) {
+      if (!CLICK_LOG_URL || ['localhost', '127.0.0.1', ''].includes(location.hostname)) return;
+      const body = JSON.stringify({ section: id, device: window.innerWidth <= 900 ? 'phone' : 'desktop' });
+      try {
+        if (!navigator.sendBeacon || !navigator.sendBeacon(CLICK_LOG_URL, body)) {
+          fetch(CLICK_LOG_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: body });
+        }
+      } catch (err) {}
+    }
+
     // A box opens (or, while open, switches to) its section
     document.querySelectorAll('.pbox').forEach(box => {
-      box.addEventListener('click', () => openSection(box.dataset.id));
+      box.addEventListener('click', () => {
+        if (box.dataset.id !== openId) logClick(box.dataset.id);   // not re-clicks of the open box
+        openSection(box.dataset.id);
+      });
     });
 
     // Clicking the title leaves the viewer
@@ -1432,9 +1479,19 @@
     // --wave-scale lets the water edge mask scale the same way.
     const waveTile = document.getElementById('waveTile');
     const waveD = waveTile.querySelector('path').getAttribute('d');
-    let waveWidth = 0;
+    let waveWidth = 0, waveTime = '';
     function setWaveRepeat() {
-      const w = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--wave-tile')) || 320;
+      const css = getComputedStyle(document.documentElement);
+      const w = parseFloat(css.getPropertyValue('--wave-tile')) || 320;
+      // Waterline speed: px a second, so one tile takes repeat / speed seconds (0 = still)
+      const speed = parseFloat(css.getPropertyValue('--wave-pace'));
+      const still = !(speed > 0);
+      const time = still ? '8.6s' : (w / speed).toFixed(3) + 's';
+      if (time + still !== waveTime) {
+        waveTime = time + still;
+        document.documentElement.style.setProperty('--wave-time', time);
+        document.documentElement.style.setProperty('--wave-play', still ? 'paused' : 'running');
+      }
       if (w === waveWidth) return;
       waveWidth = w;
       const k = w / 320;
@@ -1830,7 +1887,7 @@
 
     // The open viewer redraws when the Website Tuner changes its box's images
     function setImages() {
-      if (openId && imagesText(openId) + '|' + pdfShown(openId) !== shownImages) loadViewer(openId);
+      if (openId && imagesText(openId) + '|' + pdfShown(openId) + '|' + descriptionsText(openId) !== shownImages) loadViewer(openId);
     }
 
     // The Website Tuner swaps the <style> text when a value changes
