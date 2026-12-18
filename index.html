@@ -1407,7 +1407,7 @@
     // Click log: each box opened adds a row (time, section, desktop/phone) to
     // the Google Sheet behind this web app URL. Empty = nothing is sent.
     // Never sent from localhost (the Website Tuner and local test server).
-    const CLICK_LOG_URL = '';
+    const CLICK_LOG_URL = 'https://script.google.com/macros/s/AKfycbwL4anv_AfrN7HjAdIfRYVWdFuzLr7Gr7H7UP3drqYd4dktxk0rhYPt76Y-V0xoHDNWbg/exec';
     function logClick(id) {
       if (!CLICK_LOG_URL || ['localhost', '127.0.0.1', ''].includes(location.hostname)) return;
       const body = JSON.stringify({ section: id, device: window.innerWidth <= 900 ? 'phone' : 'desktop' });
