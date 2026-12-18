@@ -1005,9 +1005,10 @@
     }
     .viewer-body .gallery img {
       display: block;
-      width: 100%;
-      max-width: var(--viewer-image-width);   /* Viewer image width */
+      width: auto;
+      max-width: min(100%, var(--viewer-image-width));   /* Viewer image width */
       height: auto;
+      max-height: 100%;          /* each image fits the viewer's height, so it's seen whole */
       margin: 0 auto 14px;
       /* Images can't be right-clicked, dragged out or long-pressed to save:
          clicks pass through to the gallery behind them */
@@ -1189,7 +1190,7 @@
         z-index: 60;
         border-width: var(--viewer-line-phone);
       }
-      .viewer-body .gallery img { max-width: var(--viewer-image-width-phone); }   /* Viewer image width (phone) */
+      .viewer-body .gallery img { max-width: min(100%, var(--viewer-image-width-phone)); }   /* Viewer image width (phone) */
 
       /* Copyright line pinned to the bottom of the window, in the 3vh under the viewer */
       footer {
