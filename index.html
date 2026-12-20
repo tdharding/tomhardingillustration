@@ -80,7 +80,7 @@
       --fish-right2-height: 110px;
       --wave-line: 4.2px;            /* wavy line along the waves */
       --wave-repeat: 341px;          /* width of one wave before it repeats (320 = as drawn) */
-      --wave-speed: 14.2;            /* waterline speed, px a second (0 = still) */
+      --wave-speed: 23.8;            /* waterline speed, px a second (0 = still) */
       --grid-repeat: 104px;          /* size of one water grid square before it repeats (148 = as drawn) */
       --wave-height: -94px;            /* waterline up (+) or down (-): wave line, water edge, boat */
       --grid-line: 4.4px;            /* water grid backdrop */
@@ -126,6 +126,16 @@
       --box-drawings-x: 60.4%;
       --box-drawings-y: 64.2%;
       --box-drawings-scale: 1;
+      /* Book button (bottom right) and its email card */
+      --book-title-size: 1.4rem;       /* button's first line */
+      --book-subtitle-size: 1.89rem;   /* button's second line */
+      --book-card-text-size: 1.2rem;   /* card's message */
+      --book-line: 6px;                /* button + card border */
+      --book-corner: 15px;             /* button + card corner rounding */
+      --book-padding: 0.5rem;          /* space inside the button */
+      --book-right: 24px;              /* gap from the window's right edge */
+      --book-bottom: 24px;             /* gap from the window's bottom edge */
+      --book-card-width: 320px;        /* email card width */
       /* Phone */
       --box-scale-phone: 1;          /* under 900px, closed boxes */
       --box-line-phone: 4.2px;       /* under 900px */
@@ -215,6 +225,15 @@
       --box-drawings-x-phone: 25.3%;
       --box-drawings-y-phone: 48.4%;
       --box-drawings-scale-phone: 1;
+      --book-title-size-phone: 1.1rem;      /* under 900px */
+      --book-subtitle-size-phone: 0.9rem;   /* under 900px */
+      --book-card-text-size-phone: 1.1rem;  /* under 900px */
+      --book-line-phone: 4.2px;             /* under 900px */
+      --book-corner-phone: 10px;            /* under 900px */
+      --book-padding-phone: 0.35rem;        /* under 900px */
+      --book-right-phone: 13px;             /* under 900px */
+      --book-bottom-phone: 4vh;             /* under 900px, clear of the copyright line */
+      --book-card-width-phone: 300px;       /* under 900px, never wider than the screen */
       /* Colours (web and mobile) */
       --page-colour: #e5f9ff;        /* page background (day, 7am-7pm) */
       --page-night-colour: #030507;  /* page background (night) */
@@ -245,6 +264,10 @@
       --gallery-colour: #f7f5f2;     /* scroll area of boxes with images (Drawings, Experimental ...) */
       --pdf-colour: #ffffff;         /* behind the PDFs */
       --footer-colour: #aaaaaa;      /* copyright line */
+      --book-colour: #e5f9ff;        /* book button + card fill */
+      --book-hover-colour: #a2c2ec;  /* book button fill under the mouse / card open */
+      --book-line-colour: #a2c2ec;   /* book button + card border */
+      --book-text-colour: #000000;   /* book button + card text */
       /* Night colours (7pm-7am, viewer's clock): the same list, swapped in while
          is-night is on <html> (page background night = --page-night-colour above) */
       --water-night-colour: #5e7ba1;
@@ -274,13 +297,25 @@
       --gallery-night-colour: #f7f5f2;
       --pdf-night-colour: #ffffff;
       --footer-night-colour: #aaaaaa;
+      --book-night-colour: #e5f9ff;
+      --book-hover-night-colour: #a2c2ec;
+      --book-line-night-colour: #a2c2ec;
+      --book-text-night-colour: #000000;
       /* Skyline lights (night only) */
       --skyline-lights-colour: #a2c2ec;   /* window dots in the skyline */
       --skyline-lights-seed: 1;           /* layout of the dots; Reroll for a new one */
       /* Contact */
       --phone-number: "+447944984176";            /* the phone icon calls this */
       /* Book button: the "new book" button bottom right and its email card */
-      --book-show: off;                /* on / off (off = not on the site) */
+      --book-show: on;                /* on / off (off = not on the site) */
+      --book-title: "I am working on a new book of drawings";
+      --book-subtitle: "Click if interested";
+      --book-card-text: "Put your email here if you want an update about the book";
+      --book-email-hint: "your email";
+      --book-send-text: "Keep me posted";
+      --book-small-print: "";
+      --book-thanks-text: "Thanks! You're on the list. I'll email you when the book is out.";
+      --book-thanks-subtitle: "You're on the list";
       /* Box images: file names in each box's folder (illustration/, drawings/ ...),
          shown in order under the box's PDF or video */
       --box-illustration-images: "IllustrationFolioImage_1.jpg, IllustrationFolioImage_11.jpg, IllustrationFolioImage_12.jpg, IllustrationFolioImage_13.jpg, IllustrationFolioImage_14.jpg, IllustrationFolioImage_15.jpg, IllustrationFolioImage_16.jpg, IllustrationFolioImage_17.jpg, IllustrationFolioImage_18.jpg, IllustrationFolioImage_2.jpg, IllustrationFolioImage_20.jpg, IllustrationFolioImage_21.jpg, IllustrationFolioImage_22.jpg, IllustrationFolioImage_23.jpg, IllustrationFolioImage_24.jpg, IllustrationFolioImage_25.jpg, IllustrationFolioImage_26.jpg, IllustrationFolioImage_27.jpg, IllustrationFolioImage_3.jpg, IllustrationFolioImage_4.jpg, IllustrationFolioImage_5.jpg, IllustrationFolioImage_6.jpg, IllustrationFolioImage_7.jpg, IllustrationFolioImage_8.jpg, IllustrationFolioImage_9.jpg";
@@ -332,6 +367,10 @@
       --gallery-colour: var(--gallery-night-colour);
       --pdf-colour: var(--pdf-night-colour);
       --footer-colour: var(--footer-night-colour);
+      --book-colour: var(--book-night-colour);
+      --book-hover-colour: var(--book-hover-night-colour);
+      --book-line-colour: var(--book-line-night-colour);
+      --book-text-colour: var(--book-text-night-colour);
     }
 
     /* Wave line, grid and skyline: hand-drawn lines traced to SVG paths, so the
@@ -1223,17 +1262,25 @@
     }
 
     /* ---- Book sign-up: a floating button bottom right that opens an email card
-       above it. Styled like the boxes and phone card, so night colours follow. ---- */
+       above it. Sizes, wording and colours are the --book-* tuner values. ---- */
+    :root { --bk-title: var(--book-title-size); --bk-subtitle: var(--book-subtitle-size); --bk-card-text: var(--book-card-text-size);
+            --bk-line: var(--book-line); --bk-corner: var(--book-corner); --bk-padding: var(--book-padding);
+            --bk-right: var(--book-right); --bk-bottom: var(--book-bottom); --bk-card-width: var(--book-card-width); }
+    @media (max-width: 900px) {
+      :root { --bk-title: var(--book-title-size-phone); --bk-subtitle: var(--book-subtitle-size-phone); --bk-card-text: var(--book-card-text-size-phone);
+              --bk-line: var(--book-line-phone); --bk-corner: var(--book-corner-phone); --bk-padding: var(--book-padding-phone);
+              --bk-right: var(--book-right-phone); --bk-bottom: var(--book-bottom-phone); --bk-card-width: var(--book-card-width-phone); }
+    }
     .book-signup {
       position: fixed;
-      right: 1.5rem;
-      bottom: 1.5rem;
+      right: var(--bk-right);
+      bottom: var(--bk-bottom);
       z-index: 130;
       display: none;               /* shown only while --book-show is on */
       flex-direction: column;
       align-items: flex-end;
       gap: 0.6rem;
-      color: var(--box-text-colour);
+      color: var(--book-text-colour);
       transition: opacity .6s ease, transform .6s ease;
     }
     .book-signup.is-shown { display: flex; }
@@ -1241,32 +1288,33 @@
     body.panel-open .book-signup { opacity: 0; transform: translateY(24px); pointer-events: none; }
     .book-signup-btn,
     .book-card {
-      background: var(--box-colour);
-      border: var(--box-line) solid var(--box-line-colour);
-      border-radius: var(--box-corner);
+      background: var(--book-colour);
+      border: var(--bk-line) solid var(--book-line-colour);
+      border-radius: var(--bk-corner);
     }
     .book-signup-btn {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 0.5rem 1.1rem 0.55rem;
+      padding: var(--bk-padding) calc(var(--bk-padding) * 2.2);
       font: inherit;
       color: inherit;
       line-height: 1.1;
       cursor: pointer;
     }
     .book-signup-btn:hover,
-    .book-signup.is-open .book-signup-btn { background: var(--box-hover-colour); }
-    .book-signup-btn strong { font-weight: 400; font-size: 1.4rem; }
-    .book-signup-btn span { font-size: 1.05rem; opacity: 0.7; }
+    .book-signup.is-open .book-signup-btn { background: var(--book-hover-colour); }
+    .book-signup-btn strong { font-weight: 400; font-size: var(--bk-title); }
+    .book-signup-btn span { font-size: var(--bk-subtitle); opacity: 0.7; }
+    .book-signup-btn span:empty { display: none; }
     .book-card {
       position: relative;
-      width: min(320px, calc(100vw - 2rem));
+      width: min(var(--bk-card-width), calc(100vw - 2rem));
       padding: 0.85rem 1rem 1rem;
       text-align: left;
     }
     .book-card[hidden] { display: none; }
-    .book-card p { font-size: 1.2rem; line-height: 1.25; margin-bottom: 0.7rem; padding-right: 1.2rem; }
+    .book-card p { font-size: var(--bk-card-text); line-height: 1.25; margin-bottom: 0.7rem; padding-right: 1.2rem; }
     .book-card form { display: flex; flex-direction: column; gap: 0.5rem; }
     .book-card form[hidden] { display: none; }
     .book-card input[type="email"] {
@@ -1275,8 +1323,8 @@
       padding: 0.35rem 0.6rem;
       color: #000;
       background: #fff;
-      border: 2px solid var(--box-line-colour);
-      border-radius: calc(var(--box-corner) / 2);
+      border: 2px solid var(--book-line-colour);
+      border-radius: calc(var(--bk-corner) / 2);
     }
     .book-card button[type="submit"] {
       padding: 0.3rem 0.7rem;
@@ -1284,14 +1332,14 @@
       font-size: 1.15rem;
       color: inherit;
       background: transparent;
-      border: 2px solid var(--box-line-colour);
-      border-radius: calc(var(--box-corner) / 2);
+      border: 2px solid var(--book-line-colour);
+      border-radius: calc(var(--bk-corner) / 2);
       cursor: pointer;
     }
-    .book-card button[type="submit"]:hover { background: var(--box-hover-colour); }
+    .book-card button[type="submit"]:hover { background: var(--book-hover-colour); }
     .book-card button[type="submit"]:disabled { opacity: 0.6; cursor: default; }
     .book-card small { font-size: 0.85rem; opacity: 0.65; }
-    .book-card-msg:empty { display: none; }
+    .book-card small:empty { display: none; }
     .book-card-close {
       position: absolute;
       top: 0.25rem;
@@ -1307,13 +1355,6 @@
     /* Honeypot: hidden from people, bots fill it in */
     .book-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
-    @media (max-width: 900px) {
-      .book-signup { right: 0.8rem; bottom: calc(3vh + 0.4rem); }   /* clear of the copyright line */
-      .book-signup-btn, .book-card { border-width: var(--box-line-phone); border-radius: var(--box-corner-phone); }
-      .book-signup-btn { padding: 0.35rem 0.8rem 0.4rem; }
-      .book-signup-btn strong { font-size: 1.1rem; }
-      .book-signup-btn span { font-size: 0.9rem; }
-    }
   </style>
 </head>
 <body>
@@ -1405,11 +1446,11 @@
         <input type="text" name="website" class="book-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit" id="bookSend" data-log="book-send">Keep me posted</button>
         <small class="book-card-msg" id="bookMsg" role="status"></small>
-        <small>Only used to tell you about the book.</small>
+        <small id="bookSmall">Only used to tell you about the book.</small>
       </form>
     </div>
     <button type="button" class="book-signup-btn" id="bookBtn" data-log="book-button" aria-expanded="false" aria-controls="bookCard">
-      <strong>New book of drawings on the way!</strong>
+      <strong id="bookBtnTitle">New book of drawings on the way!</strong>
       <span id="bookBtnSub">Click if interested</span>
     </button>
   </div>
@@ -2069,21 +2110,30 @@
         btn.setAttribute('aria-expanded', open);
         if (open && !form.hidden) email.focus();
       }
-      function thanks() {
-        document.getElementById('bookCardText').textContent =
-          "Thanks! You're on the list. I'll email you when the book is out.";
-        document.getElementById('bookBtnSub').textContent = "You're on the list";
-        form.hidden = true;
+      // Shown only while --book-show is on; the wording is the --book-* text
+      // values (the Website Tuner's Book button section)
+      let signedUp = false;
+      function bookValue(name) {
+        return getComputedStyle(document.documentElement).getPropertyValue('--book-' + name).trim().replace(/^["']|["']$/g, '');
       }
-      try { if (localStorage.getItem(KEY)) thanks(); } catch (err) {}
-
-      // Shown only while --book-show is on (the Website Tuner's Book button section)
       function setBook() {
-        const show = getComputedStyle(document.documentElement).getPropertyValue('--book-show').trim() === 'on';
+        const show = bookValue('show') === 'on';
         wrap.classList.toggle('is-shown', show);
         if (!show) setOpen(false);
+        document.getElementById('bookBtnTitle').textContent = bookValue('title');
+        document.getElementById('bookBtnSub').textContent = bookValue(signedUp ? 'thanks-subtitle' : 'subtitle');
+        document.getElementById('bookCardText').textContent = bookValue(signedUp ? 'thanks-text' : 'card-text');
+        document.getElementById('bookSmall').textContent = bookValue('small-print');
+        email.placeholder = bookValue('email-hint');
+        if (!send.disabled) send.textContent = bookValue('send-text');
+      }
+      function thanks() {
+        signedUp = true;
+        form.hidden = true;
+        setBook();
       }
       setBook();
+      try { if (localStorage.getItem(KEY)) thanks(); } catch (err) {}
       new MutationObserver(setBook).observe(document.head, { childList: true, characterData: true, subtree: true });
 
       btn.addEventListener('click', () => setOpen(card.hidden));
@@ -2116,7 +2166,7 @@
           msg.textContent = "Couldn't send just now. Please try again.";
         }
         send.disabled = false;
-        send.textContent = 'Keep me posted';
+        send.textContent = bookValue('send-text');
       });
     })();
   </script>
