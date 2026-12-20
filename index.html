@@ -279,6 +279,8 @@
       --skyline-lights-seed: 1;           /* layout of the dots; Reroll for a new one */
       /* Contact */
       --phone-number: "+447944984176";            /* the phone icon calls this */
+      /* Book button: the "new book" button bottom right and its email card */
+      --book-show: off;                /* on / off (off = not on the site) */
       /* Box images: file names in each box's folder (illustration/, drawings/ ...),
          shown in order under the box's PDF or video */
       --box-illustration-images: "IllustrationFolioImage_1.jpg, IllustrationFolioImage_11.jpg, IllustrationFolioImage_12.jpg, IllustrationFolioImage_13.jpg, IllustrationFolioImage_14.jpg, IllustrationFolioImage_15.jpg, IllustrationFolioImage_16.jpg, IllustrationFolioImage_17.jpg, IllustrationFolioImage_18.jpg, IllustrationFolioImage_2.jpg, IllustrationFolioImage_20.jpg, IllustrationFolioImage_21.jpg, IllustrationFolioImage_22.jpg, IllustrationFolioImage_23.jpg, IllustrationFolioImage_24.jpg, IllustrationFolioImage_25.jpg, IllustrationFolioImage_26.jpg, IllustrationFolioImage_27.jpg, IllustrationFolioImage_3.jpg, IllustrationFolioImage_4.jpg, IllustrationFolioImage_5.jpg, IllustrationFolioImage_6.jpg, IllustrationFolioImage_7.jpg, IllustrationFolioImage_8.jpg, IllustrationFolioImage_9.jpg";
@@ -1227,13 +1229,14 @@
       right: 1.5rem;
       bottom: 1.5rem;
       z-index: 130;
-      display: flex;
+      display: none;               /* shown only while --book-show is on */
       flex-direction: column;
       align-items: flex-end;
       gap: 0.6rem;
       color: var(--box-text-colour);
       transition: opacity .6s ease, transform .6s ease;
     }
+    .book-signup.is-shown { display: flex; }
     /* Out of the way while the viewer is open, back when it closes */
     body.panel-open .book-signup { opacity: 0; transform: translateY(24px); pointer-events: none; }
     .book-signup-btn,
@@ -1251,17 +1254,11 @@
       color: inherit;
       line-height: 1.1;
       cursor: pointer;
-      animation: bookBob 4s ease-in-out infinite;
     }
     .book-signup-btn:hover,
     .book-signup.is-open .book-signup-btn { background: var(--box-hover-colour); }
-    .book-signup.is-open .book-signup-btn { animation-play-state: paused; }
     .book-signup-btn strong { font-weight: 400; font-size: 1.4rem; }
     .book-signup-btn span { font-size: 1.05rem; opacity: 0.7; }
-    @keyframes bookBob {
-      0%, 100% { transform: translateY(0) rotate(-1.2deg); }
-      50%      { transform: translateY(-6px) rotate(1.2deg); }
-    }
     .book-card {
       position: relative;
       width: min(320px, calc(100vw - 2rem));
@@ -2079,6 +2076,15 @@
         form.hidden = true;
       }
       try { if (localStorage.getItem(KEY)) thanks(); } catch (err) {}
+
+      // Shown only while --book-show is on (the Website Tuner's Book button section)
+      function setBook() {
+        const show = getComputedStyle(document.documentElement).getPropertyValue('--book-show').trim() === 'on';
+        wrap.classList.toggle('is-shown', show);
+        if (!show) setOpen(false);
+      }
+      setBook();
+      new MutationObserver(setBook).observe(document.head, { childList: true, characterData: true, subtree: true });
 
       btn.addEventListener('click', () => setOpen(card.hidden));
       document.getElementById('bookClose').addEventListener('click', () => { setOpen(false); btn.focus(); });
