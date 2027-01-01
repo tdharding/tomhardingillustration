@@ -78,9 +78,9 @@
       --fish-right2-y: 58vh;
       --fish-right2-width: 230px;
       --fish-right2-height: 110px;
-      --wave-line: 4.2px;            /* wavy line along the waves */
-      --wave-repeat: 341px;          /* width of one wave before it repeats (320 = as drawn) */
-      --wave-speed: 23.8;            /* waterline speed, px a second (0 = still) */
+      --wave-line: 0.5px;            /* wavy line along the waves */
+      --wave-repeat: 151px;          /* width of one wave before it repeats (320 = as drawn) */
+      --wave-speed: 14.3;            /* waterline speed, px a second (0 = still) */
       --grid-repeat: 104px;          /* size of one water grid square before it repeats (148 = as drawn) */
       --wave-height: -94px;            /* waterline up (+) or down (-): wave line, water edge, boat */
       --grid-line: 4.4px;            /* water grid backdrop */
@@ -128,7 +128,7 @@
       --box-drawings-scale: 1;
       /* Book button (bottom right) and its email card */
       --book-title-size: 1.4rem;       /* button's first line */
-      --book-subtitle-size: 1.89rem;   /* button's second line */
+      --book-subtitle-size: 1.41rem;   /* button's second line */
       --book-card-text-size: 1.2rem;   /* card's message */
       --book-line: 6px;                /* button + card border */
       --book-corner: 15px;             /* button + card corner rounding */
@@ -241,7 +241,7 @@
       --water-join-colour: #365587;  /* unlit dots on the water grid's joins */
       --wave-line-colour: #a2c2ec;   /* wavy line along the waves */
       --skyline-colour: #365587;     /* city skyline */
-      --skyline-fill-colour: #5e7ba1; /* under the skyline, down to the water */
+      --skyline-fill-colour: #7899c4; /* under the skyline, down to the water */
       --skyline-grid-colour: #365587; /* grid inside the skyline */
       --skyline-join-colour: #365587; /* unlit dots on the skyline grid's joins */
       --cloud-colour: #a2c2ec;       /* cloud line above the skyline */
@@ -256,8 +256,8 @@
       --circle-colour: #ffffff;      /* circle above the title */
       --circle-line-colour: #a2c2ec; /* circle outline */
       --box-colour: #e5f9ff;         /* portfolio box fill */
-      --box-hover-colour: #a2c2ec;   /* box fill under the mouse */
-      --box-active-colour: #a2bbec;  /* box fill while its viewer is open */
+      --box-hover-colour: #ffffff;   /* box fill under the mouse */
+      --box-active-colour: #ffffff;  /* box fill while its viewer is open */
       --box-line-colour: #a2c2ec;    /* portfolio box border */
       --box-text-colour: #000000;    /* box titles */
       --viewer-colour: #f7f5f2;      /* viewer panel fill */
@@ -291,8 +291,8 @@
       --circle-night-colour: #e5f9ff;
       --circle-line-night-colour: #e5f9ff;
       --box-night-colour: #e5f9ff;
-      --box-hover-night-colour: #a2c2ec;
-      --box-active-night-colour: #a2bbec;
+      --box-hover-night-colour: #ffffff;
+      --box-active-night-colour: #ffffff;
       --box-line-night-colour: #a2c2ec;
       --box-text-night-colour: #000000;
       --viewer-night-colour: #f7f5f2;
@@ -317,12 +317,12 @@
          -blur softens the specks (high = a smooth gradient). */
       --grain-sky: on;
       --grain-sky-from: bottom;
-      --grain-sky-amount: 0.24;
-      --grain-sky-reach: 100%;
-      --grain-sky-speck: 1.8px;
-      --grain-sky-blur: 0.4px;
+      --grain-sky-amount: 1;
+      --grain-sky-reach: 110%;
+      --grain-sky-speck: 0.8px;
+      --grain-sky-blur: 1.2px;
       --grain-sky-colour: #ffffff;
-      --grain-sky-night-colour: #365587;
+      --grain-sky-night-colour: #0d192b;
       --grain-circle: off;
       --grain-circle-from: edge;
       --grain-circle-amount: 0.6;
@@ -335,7 +335,7 @@
       --grain-clouds-from: top;
       --grain-clouds-amount: 0.6;
       --grain-clouds-reach: 60%;
-      --grain-clouds-speck: 1.8px;
+      --grain-clouds-speck: 1px;
       --grain-clouds-blur: 0.5px;
       --grain-clouds-colour: #e5f9ff;
       --grain-clouds-night-colour: #365587;
@@ -351,7 +351,7 @@
       --grain-water-from: top;
       --grain-water-amount: 1;
       --grain-water-reach: 50%;
-      --grain-water-speck: 1.2px;
+      --grain-water-speck: 0.8px;
       --grain-water-blur: 2.3px;
       --grain-water-colour: #a2c2ec;
       --grain-water-night-colour: #a2c2ec;
